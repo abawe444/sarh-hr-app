@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://base44.com/logo_v2.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#f97316" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="صرح الإتقان" />
+    
+    <!-- SEO -->
+    <meta name="description" content="نظام شامل لإدارة الموارد البشرية والحضور والرواتب" />
+    <meta name="keywords" content="إدارة موارد بشرية, حضور, رواتب, HR" />
+    
+    <title>صرح الإتقان - نظام إدارة الموارد البشرية</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- تسجيل Service Worker -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('✅ Service Worker مسجل بنجاح:', registration.scope);
+            })
+            .catch((error) => {
+              console.log('❌ فشل تسجيل Service Worker:', error);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
